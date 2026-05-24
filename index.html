@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hikari's Retro Study Arcade | Tugas Kelas 8A1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Lexend:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RETRO CORE STYLE (CSS) --- */
+        :root {
+            --bg-color: #fbeee0;
+            --text-color: #422800;
+            --primary-color: #ffc6ff;
+            --secondary-color: #9bf6ff;
+            --accent-color: #ffd166;
+            --success-color: #bdb2ff;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Lexend', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header Bergaya Arcade */
+        header {
+            background: var(--accent-color);
+            border: 4px solid var(--text-color);
+            padding: 25px;
+            text-align: center;
+            box-shadow: 8px 8px 0px var(--text-color);
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            font-family: 'VT323', monospace;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Navigasi Tab Retro */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            background: var(--card-bg);
+            border: 3px solid var(--text-color);
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--text-color);
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--text-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--text-color);
+        }
+
+        /* Konten Panel */
+        .content-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 4px solid var(--text-color);
+            padding: 30px;
+            box-shadow: 8px 8px 0px var(--text-color);
+            border-radius: 12px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tipografi & Komponen Materi */
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            border-bottom: 4px dashed var(--text-color);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            background: var(--secondary-color);
+            display: inline-block;
+            padding: 2px 10px;
+            border: 2px solid var(--text-color);
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: #f0f0f0;
+            border-left: 6px solid var(--text-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        /* Tabel Materi Pancasila */
+        .retro-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .retro-table th, .retro-table td {
+            border: 2px solid var(--text-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .retro-table th {
+            background: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .retro-table tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* --- STYLING MINI-GAME / QUIZ --- */
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-board {
+            font-family: 'VT323', monospace;
+            font-size: 1.8rem;
+            background: var(--text-color);
+            color: #fff;
+            padding: 5px 15px;
+            display: inline-block;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .question-box {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fff3b0;
+            border: 2px solid var(--text-color);
+            border-radius: 8px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #fff;
+            border: 2px solid var(--text-color);
+            padding: 14px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 3px 3px 0px var(--text-color);
+            transition: all 0.1s ease;
+        }
+
+        .option-btn:hover {
+            background: #f0f0f0;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--text-color);
+        }
+
+        .option-btn.correct {
+            background: #9cf6c0 !important;
+            border-color: var(--text-color);
+        }
+
+        .option-btn.wrong {
+            background: #ffadad !important;
+            border-color: var(--text-color);
+        }
+
+        .next-btn {
+            margin-top: 25px;
+            width: 100%;
+            background: var(--success-color);
+            border: 3px solid var(--text-color);
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--text-color);
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-screen h3 {
+            font-size: 2rem;
+            background: none;
+            border: none;
+        }
+
+        /* Responsif HP */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.3rem; }
+            body { padding: 10px; }
+            .content-panel { padding: 15px; }
+            .tab-btn { font-size: 0.9rem; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Retro Study Arcade</h1>
+            <p>Halo! Saya Hikari dari Kelas 8A1 ✨ Selamat Belajar di Ruang Kreatif Saya</p>
+        </header>
+
+        <nav>
+            <button class="tab-btn active" onclick="openTab('home')">🏠 BERANDA</button>
+            <button class="tab-btn" onclick="openTab('english')">🇬🇧 RECOUNT TEXT</button>
+            <button class="tab-btn" onclick="openTab('pkn')">🇮🇩 PANCASILA</button>
+            <button class="tab-btn" onclick="openTab('quiz')">🎮 QUIZ ARCADE</button>
+        </nav>
+
+        <div id="home" class="content-panel active">
+            <h2>Selamat Datang di Hub Belajar Hikari!</h2>
+            <p>Website ini dibuat khusus untuk menyelesaikan tugas sekolah dengan sentuhan desain klasik modern. Di sini, kamu bisa mempelajari dua materi penting kelas 8 sekaligus:</p>
+            <br>
+            <ul>
+                <li><strong>Bahasa Inggris:</strong> Menguasai struktur, ciri kebahasaan, dan jenis-jenis <em>Recount Text</em>.</li>
+                <li><strong>PKN:</strong> Mendalami kedudukan, fungsi, dan nilai-nilai luhur yang terkandung dalam <em>Pancasila</em>.</li>
+            </ul>
+            <br>
+            <div class="highlight-box" style="background-color: var(--secondary-color);">
+                <strong>Petunjuk:</strong> Silakan klik tombol menu di atas untuk mulai membaca materi secara mendalam. Jangan lupa uji kemampuanmu di menu <strong>Quiz Arcade</strong> di akhir sesi! Selamat bermain dan belajar!
+            </div>
+        </div>
+
+        <div id="english" class="content-panel">
+            <h2>Materi: Recount Text</h2>
+            
+            <h3>1. Definition (Pengertian)</h3>
+            <p><strong>Recount Text</strong> is a text that retells events or experiences that happened in the past. (Recount text adalah jenis teks yang menceritakan kembali peristiwa, kejadian, atau pengalaman yang telah terjadi di masa lalu).</p>
+
+            <h3>2. Social Function / Purpose (Tujuan)</h3>
+            <p>The purpose of a recount text is either to <strong>inform</strong> or to <strong>entertain</strong> the audience about past experiences. (Tujuannya adalah untuk memberikan informasi atau menghibur pembaca tentang cerita masa lalu).</p>
+
+            <h3>3. Generic Structure (Struktur Teks)</h3>
+            <p>Sebuah Recount Text wajib memiliki 3 bagian utama mendasar ini:</p>
+            <ul>
+                <li><strong>Orientation (Pengenalan):</strong> Memberikan informasi latar belakang tentang <em>siapa (who)</em>, <em>di mana (where)</em>, dan <em>kapan (when)</em> peristiwa itu terjadi agar pembaca paham situasi awal.</li>
+                <li><strong>Events (Rangkaian Peristiwa):</strong> Berisi rekaman urutan kejadian kronologis yang dialami oleh tokoh. Biasanya disusun menggunakan kata hubung waktu seperti <em>first, then, after that, finally</em>.</li>
+                <li><strong>Reorientation (Kesimpulan/Kesan):</strong> Bagian penutup opsional yang berisi rangkuman atau opini/perasaan pribadi penulis terhadap petualangan yang dialaminya.</li>
+            </ul>
+
+            <h3>4. Language Features (Ciri Kebahasaan)</h3>
+            <ul>
+                <li>Using <strong>Past Tense</strong> (Menggunakan bentuk kata kerja lampau). Contoh: <em>went, bought, played, ate, was, were</em>.</li>
+                <li>Using <strong>Adverb of Time & Place</strong> (Keterangan waktu & tempat). Contoh: <em>Last week, yesterday, in Bali, at school</em>.</li>
+                <li>Using <strong>Conjunctions & Time Connectives</strong> (Kata penghubung waktu). Contoh: <em>and, but, then, after that, next</em>.</li>
+                <li>Using <strong>Action Verbs</strong> (Kata kerja tindakan). Contoh: <em>walked, ran, wrote</em>.</li>
+            </ul>
+
+            <h3>5. Types of Recount Text</h3>
+            <ol>
+                <li><strong>Personal Recount:</strong> Menceritakan pengalaman pribadi penulis (paling sering digunakan, contoh: liburan sekolah).</li>
+                <li><strong>Factual Recount:</strong> Melaporkan peristiwa berdasarkan fakta nyata (contoh: laporan percobaan sains, berita kecelakaan).</li>
+                <li><strong>Imaginative Recount:</strong> Menceritakan kisah imajinatif berdasarkan khayalan masa lalu (contoh: mimpi aneh semalam).</li>
+                <li><strong>Historical Recount:</strong> Menceritakan sejarah tempat atau peristiwa besar masa lalu (contoh: Proklamasi Kemerdekaan).</li>
+            </ol>
+
+            <div class="highlight-box">
+                <strong>Example of Personal Recount Text:</strong><br><br>
+                <u>Orientation:</u><br>
+                Last month, I and my family went to Parangtritis Beach in Yogyakarta. We went there by car early in the morning.<br><br>
+                <u>Events:</u><br>
+                First, we arrived at the beach and bought some fresh coconut ice. After that, my brother and I built a big sandcastle while my parents took some beautiful photos. Then, in the afternoon, we enjoyed the magnificent sunset together.<br><br>
+                <u>Reorientation:</u><br>
+                We felt very happy and refreshed that day. It was an unforgettable family holiday.
+            </div>
+        </div>
+
+        <div id="pkn" class="content-panel">
+            <h2>Materi: Pancasila sebagai Dasar Negara</h2>
+            
+            <h3>1. Pengertian & Sejarah Singkat</h3>
+            <p><strong>Pancasila</strong> berasal dari bahasa Sanskerta, yaitu <em>Panca</em> (lima) dan <em>Sila</em> (dasar/asas). Secara historis, istilah ini pertama kali diusulkan secara resmi oleh Ir. Soekarno pada tanggal <strong>1 Juni 1945</strong> dalam sidang BPUPKI sebagai fondasi Indonesia merdeka.</p>
+
+            <h3>2. Kedudukan dan Fungsi Pancasila</h3>
+            <p>Pancasila memiliki posisi yang sangat sakral dalam tata negara Indonesia, meliputi:</p>
+            <ul>
+                <li><strong>Dasar Negara:</strong> Sebagai alas, fondasi, dan sumber dari segala sumber hukum yang mengatur jalannya pemerintahan di Negara Kesatuan Republik Indonesia (NKRI).</li>
+                <li><strong>Pandangan Hidup Bangsa (Weltanschauung):</strong> Petunjuk arah, pedoman, dan kristalisasi nilai budaya dalam berperilaku sehari-hari bagi seluruh masyarakat Indonesia.</li>
+                <li><strong>Ideologi Negara:</strong> Sistem nilai yang diyakini kebenarannya oleh bangsa Indonesia dan dijadikan cita-cita pembangunan bangsa.</li>
+                <li><strong>Kepribadian Bangsa:</strong> Ciri khas yang membedakan bangsa Indonesia dengan bangsa lainnya di dunia (seperti budaya gotong royong dan ramah tamah).</li>
+            </ul>
+
+            <h3>3. Nilai-Nilai Luhur dalam Butir Pancasila</h3>
+            <table class="retro-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Sila Pancasila</th>
+                        <th>Nilai Inti & Penerapan Nyata</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Ketuhanan Yang Maha Esa</strong></td>
+                        <td>Nilai Religiusitas. Contoh: Menghormati teman yang sedang beribadah, tidak memaksakan suatu agama kepada orang lain.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Kemanusiaan yang Adil dan Beradab</strong></td>
+                        <td>Nilai Kemanusiaan/Tenggang Rasa. Contoh: Mengembangkan sikap saling mencintai sesama manusia, gemar melakukan kegiatan kemanusiaan (donor darah/bantuan sosial).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Persatuan Indonesia</strong></td>
+                        <td>Nilai Nasionalisme. Contoh: Menjaga kerukunan antar suku, mencintai produk-produk dalam negeri, mengutamakan keselamatan bangsa di atas kepentingan pribadi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</strong></td>
+                        <td>Nilai Demokrasi. Contoh: Menyelesaikan masalah kelas melalui musyawarah mufakat, tidak memaksakan kehendak sendiri kepada orang lain saat berdiskusi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Keadilan Sosial bagi Seluruh Rakyat Indonesia</strong></td>
+                        <td>Nilai Keadilan & Gotong Royong. Contoh: Menghargai hasil karya orang lain, tidak boros (hidup hemat), serta aktif dalam kerja bakti lingkungan.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="quiz" class="content-panel">
+            <div class="quiz-header">
+                <h2>🎮 Quiz Arcade Mini-Game</h2>
+                <p>Uji pemahamanmu mengenai materi Recount Text & Pancasila di sini!</p>
+                <div class="score-board">SCORE: <span id="score">0</span></div>
+            </div>
+
+            <div id="quiz-body">
+                <div class="question-box" id="question-text">Pertanyaan akan muncul di sini...</div>
+                <div class="options-container" id="options-box">
+                    </div>
+                <button class="next-btn" id="next-button" onclick="nextQuestion()">NEXT QUESTION ➡️</button>
+            </div>
+
+            <div id="result-area" class="result-screen" style="display: none;">
+                <h3>GAME OVER!</h3>
+                <p style="font-size: 1.2rem; margin: 15px 0;">Total skor yang berhasil kamu kumpulkan:</p>
+                <div class="score-board" style="font-size: 3rem; padding: 10px 30px;" id="final-score">0</div>
+                <p id="evaluation-text" style="font-weight: bold; margin-bottom: 20px; color: var(--text-color);"></p>
+                <button class="tab-btn" style="background: var(--accent-color);" onclick="restartQuiz()">Main Lagi 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. LOGIKA PERGANTIAN TAB ---
+        function openTab(tabId) {
+            // Sembunyikan semua panel konten
+            const panels = document.querySelectorAll('.content-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            // Nonaktifkan semua tombol tab
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Tampilkan panel dan tombol aktif yang dipilih
+            document.getElementById(tabId).classList.add('active');
+            
+            // Cari tombol mana yang diklik lalu beri kelas aktif
+            event.currentTarget.classList.add('active');
+
+            // Jika masuk ke tab quiz, restart game otomatis agar fresh
+            if(tabId === 'quiz') {
+                restartQuiz();
+            }
+        }
+
+        // --- 2. DATA PERTANYAAN QUIZ INTERAKTIF ---
+        const quizData = [
+            {
+                question: "[B. Inggris] What is the primary social function of a Recount Text?",
+                options: [
+                    "To persuade readers to buy something",
+                    "To retell past events or experiences to inform or entertain",
+                    "To describe a specific person or place in detail",
+                    "To explain the steps of making something"
+                ],
+                answer: 1 // Indeks opsi ke-1 (Opsi B)
+            },
+            {
+                question: "[B. Inggris] Which of the following is the generic structure of a Recount Text?",
+                options: [
+                    "Orientation - Events - Reorientation",
+                    "Goal - Materials - Steps",
+                    "Identification - Description",
+                    "Thesis - Arguments - Reiteration"
+                ],
+                answer: 0
+            },
+            {
+                question: "[B. Inggris] 'Last week, my brother went to Jakarta.' The word 'went' is an example of...",
+                options: [
+                    "Present Tense",
+                    "Future Tense",
+                    "Past Tense",
+                    "Continuous Tense"
+                ],
+                answer: 2
+            },
+            {
+                question: "[PKN] Istilah Pancasila secara historis pertama kali diusulkan oleh Ir. Soekarno pada tanggal...",
+                options: [
+                    "17 Agustus 1945",
+                    "1 Juni 1945",
+                    "22 Juni 1945",
+                    "18 Agustus 1945"
+                ],
+                answer: 1
+            },
+            {
+                question: "[PKN] Ketika kita melakukan musyawarah mufakat untuk memilih ketua kelas 8A1, kita mengamalkan Pancasila sila ke-...",
+                options: [
+                    "Sila ke-2",
+                    "Sila ke-3",
+                    "Sila ke-4",
+                    "Sila ke-5"
+                ],
+                answer: 2
+            },
+            {
+                question: "[PKN] Menghormati hak ibadah teman yang berbeda agama merupakan wujud nyata penerapan nilai luhur Pancasila sila...",
+                options: [
+                    "Pertama",
+                    "Kedua",
+                    "Ketiga",
+                    "Kelima"
+                ],
+                answer: 0
+            }
+        ];
+
+        // --- 3. LOGIKA ENGINE QUIZ ---
+        let currentQuestionIndex = 0;
+        let currentScore = 0;
+        let canAnswer = true;
+
+        function loadQuestion() {
+            canAnswer = true;
+            document.getElementById('next-button').style.display = 'none';
+            
+            const currentQuiz = quizData[currentQuestionIndex];
+            
+            // Set teks pertanyaan
+            document.getElementById('question-text').innerText = `Q${currentQuestionIndex + 1}: ${currentQuiz.question}`;
+            
+            // Bersihkan dan muat opsi jawaban
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = '';
+            
+            currentQuiz.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.classList.add('option-btn');
+                button.innerText = option;
+                button.onclick = () => selectOption(index, button);
+                optionsBox.appendChild(button);
+            });
+        }
+
+        function selectOption(selectedIndex, clickedButton) {
+            if (!canAnswer) return; // Mencegah klik berkali-kali setelah menjawab
+            canAnswer = false;
+
+            const correctIndex = quizData[currentQuestionIndex].answer;
+            const allOptions = document.querySelectorAll('.option-btn');
+
+            if (selectedIndex === correctIndex) {
+                clickedButton.classList.add('correct');
+                currentScore += 20; // Tambah skor jika benar
+                document.getElementById('score').innerText = currentScore;
+            } else {
+                clickedButton.classList.add('wrong');
+                // Beri tanda hijau pada jawaban yang seharusnya benar
+                allOptions[correctIndex].classList.add('correct');
+            }
+
+            // Tampilkan tombol Next
+            document.getElementById('next-button').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                // Selesai, tampilkan hasil skor akhir
+                document.getElementById('quiz-body').style.display = 'none';
+                document.getElementById('result-area').style.display = 'block';
+                document.getElementById('final-score').innerText = currentScore;
+
+                // Evaluasi teks berdasarkan skor
+                let evaluation = "";
+                if(currentScore === 120) {
+                    evaluation = "LUAR BIASA HIKARI! Skor Sempurna! Kamu pantas jadi Bintang Kelas 8A1! 🏆";
+                } else if(currentScore >= 80) {
+                    evaluation = "Keren banget! Pemahaman materimu sudah sangat mantap! 👍";
+                } else {
+                    evaluation = "Ulasan materi lagi yuk, baca pelan-pelan lalu coba lagi! Semangat! 🔥";
+                }
+                document.getElementById('evaluation-text').innerText = evaluation;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            currentScore = 0;
+            document.getElementById('score').innerText = currentScore;
+            document.getElementById('quiz-body').style.display = 'block';
+            document.getElementById('result-area').style.display = 'none';
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
